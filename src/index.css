@@ -1,0 +1,133 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Cream + Deep Red theme */
+    --background: 40 50% 96%;
+    --foreground: 0 30% 15%;
+
+    --card: 40 60% 98%;
+    --card-foreground: 0 30% 15%;
+
+    --popover: 40 60% 98%;
+    --popover-foreground: 0 30% 15%;
+
+    --primary: 350 75% 35%;
+    --primary-foreground: 40 50% 96%;
+    --primary-hover: 350 80% 25%;
+
+    --secondary: 40 40% 92%;
+    --secondary-foreground: 350 75% 35%;
+
+    --muted: 40 30% 90%;
+    --muted-foreground: 0 15% 35%;
+
+    --accent: 350 75% 35%;
+    --accent-foreground: 40 50% 96%;
+
+    --destructive: 0 84% 50%;
+    --destructive-foreground: 40 50% 96%;
+
+    --border: 40 30% 85%;
+    --input: 40 30% 88%;
+    --ring: 350 75% 35%;
+
+    --radius: 0.75rem;
+
+    --cream: 40 50% 96%;
+    --cream-deep: 40 45% 92%;
+    --red-deep: 350 75% 35%;
+    --red-darker: 350 80% 22%;
+
+    --shadow-elegant: 0 20px 60px -15px hsl(var(--red-deep) / 0.25);
+    --shadow-card: 0 10px 30px -10px hsl(0 30% 15% / 0.15);
+    --gradient-red: linear-gradient(135deg, hsl(var(--red-deep)), hsl(var(--red-darker)));
+    --gradient-overlay: linear-gradient(180deg, hsl(0 0% 0% / 0.55), hsl(0 30% 10% / 0.75));
+
+    --transition-smooth: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+
+    --sidebar-background: 40 50% 96%;
+    --sidebar-foreground: 0 30% 15%;
+    --sidebar-primary: 350 75% 35%;
+    --sidebar-primary-foreground: 40 50% 96%;
+    --sidebar-accent: 40 40% 92%;
+    --sidebar-accent-foreground: 350 75% 35%;
+    --sidebar-border: 40 30% 85%;
+    --sidebar-ring: 350 75% 35%;
+  }
+
+  .dark {
+    --background: 0 20% 8%;
+    --foreground: 40 50% 96%;
+    --card: 0 20% 10%;
+    --card-foreground: 40 50% 96%;
+    --popover: 0 20% 10%;
+    --popover-foreground: 40 50% 96%;
+    --primary: 350 75% 50%;
+    --primary-foreground: 40 50% 96%;
+    --secondary: 0 15% 15%;
+    --secondary-foreground: 40 50% 96%;
+    --muted: 0 15% 15%;
+    --muted-foreground: 40 20% 70%;
+    --accent: 350 75% 50%;
+    --accent-foreground: 40 50% 96%;
+    --destructive: 0 84% 50%;
+    --destructive-foreground: 40 50% 96%;
+    --border: 0 15% 18%;
+    --input: 0 15% 18%;
+    --ring: 350 75% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Poppins', sans-serif;
+  }
+  h1, h2, h3, h4 {
+    font-family: 'Playfair Display', serif;
+  }
+}
+
+@layer components {
+  .nav-link {
+    @apply relative text-foreground font-medium transition-colors duration-300;
+  }
+  .nav-link::after {
+    content: '';
+    @apply absolute left-0 -bottom-1 h-[2px] w-0 bg-primary transition-all duration-300;
+  }
+  .nav-link:hover {
+    @apply text-primary;
+  }
+  .nav-link:hover::after {
+    @apply w-full;
+  }
+
+  .btn-red {
+    @apply inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full bg-primary text-primary-foreground font-semibold tracking-wide transition-all duration-300 shadow-lg hover:bg-[hsl(var(--red-darker))] hover:scale-105 hover:shadow-2xl;
+  }
+
+  .section-padding {
+    @apply px-6 md:px-12 lg:px-20 py-20 md:py-28;
+  }
+
+  .fade-up {
+    animation: fadeUp 0.8s ease-out both;
+  }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
